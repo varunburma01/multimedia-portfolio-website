@@ -62,7 +62,7 @@ Local verification (January 2027): all 13 Node.js unit tests passed; static chec
 - Search uses a small in-memory array rather than AI or a database. This is a web engineering project, not an ML model.
 - Dynamic user text is inserted with `textContent`, not HTML interpolation. Favorites are local preferences only; private browsing can prevent persistence.
 - Example travel data is a curated illustrative list; it is not a live tourism dataset. External map searches are provided for research only.
-- Deployment: serve any static host after review and visibility approval. This private repository has no verified publicly deployed demo. Original coursework, real hostel data, and production contact delivery are not included.
+- Deployment: serve any static host after reviewing the hosting configuration. This public repository has no verified publicly deployed demo. Original coursework, real hostel data, and production contact delivery are not included.
 
 ## Future work
 
@@ -70,3 +70,8 @@ Recover the original course artifacts, run cross-browser and mobile usability ch
 
 ## Coursework provenance
 The current repository is an AI-assisted reconstruction with newly generated sample media. Original coursework submissions and media were not recovered; this is not the original submission.
+
+### January 2027 search update
+Multi-term search matches terms in any order. Three new Node tests exercise city/country search, missing terms and accented input; 16 unit tests passed locally.
+
+See [engineering guide](ENGINEERING.md) for design and deployment validation.

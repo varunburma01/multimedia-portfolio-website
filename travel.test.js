@@ -15,3 +15,7 @@ test('saved-only empty state works', () => assert.deepEqual(filter(destinations,
 test('spotlight wraps both ways', () => { assert.equal(nextIndex(29, 1, 30), 0); assert.equal(nextIndex(0, -1, 30), 29); });
 test('malformed local storage falls back safely', () => { assert.deepEqual(readFavorites('not JSON'), []); assert.deepEqual(readFavorites('{}'), []); });
 test('favorite restoration discards invalid and duplicate entries', () => assert.deepEqual(readFavorites('["Japan","Japan","X",1]'), ['Japan']));
+
+test('multiword search accepts city then country', () => assert.deepEqual(filter(destinations, 'Kyoto Japan').map(d => d.country), ['Japan']));
+test('multiword search requires every term', () => assert.deepEqual(filter(destinations, 'Kyoto France'), []));
+test('multiword search handles extra whitespace and accents', () => assert.deepEqual(filter(destinations, 'San Jose   Costa Rica').map(d => d.country), ['Costa Rica']));

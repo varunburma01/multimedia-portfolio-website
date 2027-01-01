@@ -20,9 +20,9 @@ Object.freeze(destinations);
 
 function filterDestinations(items, query = '', region = '', savedOnly = false, favorites = []) {
   const normalize = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
-  const term = normalize(query);
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
   return items.filter(({ country, city, region: area }) =>
-    normalize(`${country} ${city}`).includes(term) &&
+    terms.every(term => normalize(`${country} ${city}`).includes(term)) &&
     (!region || region === area) && (!savedOnly || favorites.includes(country)));
 }
 function nextIndex(index, step, count) {
