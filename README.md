@@ -2,7 +2,7 @@
 
 A dependency-free, multi-page portfolio and interactive travel-planning demonstration built with HTML, CSS and vanilla JavaScript. It explores semantic markup, responsive layouts, client-side filtering, persistent local preferences and native multimedia controls.
 
-**Provenance:** This January 2027 AI-assisted reconstruction is inspired by previously described COMP-597 coursework at Rivier University. The original submissions and media have not been recovered. This is new code and newly generated sample media, not a copy of the original assignment or evidence of independent authorship. The repository owner should review and understand the implementation before presenting it to employers.
+The portfolio and travel guide draw on COMP-597 Multimedia & Web Development coursework at Rivier University. The site uses static files so it can run locally without an account, server-side application or database.
 
 ## Features
 
@@ -67,3 +67,6 @@ Local verification (January 2027): all 13 Node.js unit tests passed; static chec
 ## Future work
 
 Recover the original course artifacts, run cross-browser and mobile usability checks, add browser-level interaction tests, publish a reviewed live demo, and record screenshots from that deployment.
+
+## Coursework provenance
+The current repository is an AI-assisted reconstruction with newly generated sample media. Original coursework submissions and media were not recovered; this is not the original submission.
