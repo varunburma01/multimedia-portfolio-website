@@ -1,1 +1,34 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solo Traveler Guide — Reconstruction</title><style>body{margin:0;background:#f3f7f4;color:#15372d;font-family:system-ui}header,main,footer{max-width:900px;margin:auto;padding:1.5rem}nav{display:flex;gap:1rem;flex-wrap:wrap}nav a{color:#136147}section{background:white;border-radius:12px;margin:1rem 0;padding:1.3rem}input,button{padding:.7rem;border:1px solid #aabdb2;border-radius:5px}article{border-bottom:1px solid #ddd;padding:.7rem 0}</style></head><body><header><h1>Solo Traveler Guide</h1><nav><a href="#home">Home</a><a href="#countries">Countries</a><a href="#places">Places &amp; hostels</a><a href="#tips">Tips</a><a href="#contact">Contact</a></nav></header><main><section id="home"><h2>Explore independently</h2><p>A demo of trip planning and destination discovery.</p></section><section id="countries"><h2>Country explorer</h2><label>Filter destinations <input id="filter" placeholder="Country or city"></label><div id="results" aria-live="polite"></div></section><section id="places"><h2>Places &amp; hostels</h2><p>Research lodging, transport and accessibility before booking. Compare current prices and reviews from official sources.</p></section><section id="tips"><h2>Travel tips</h2><ul><li>Keep copies of essential documents.</li><li>Plan transport and an emergency contact.</li><li>Check official travel requirements.</li></ul></section><section id="contact"><h2>Contact</h2><p>Demo section; no contact form is submitted.</p></section></main><footer>AI-assisted reconstruction, not the original 30-country coursework or slideshow.</footer><script>const destinations=[['Japan','Kyoto'],['Portugal','Lisbon'],['Canada','Vancouver'],['Spain','Barcelona'],['United States','San Francisco']];function render(){const q=document.querySelector('#filter').value.toLowerCase();const target=document.querySelector('#results');target.replaceChildren();destinations.filter(d=>d.join(' ').toLowerCase().includes(q)).forEach(d=>{const e=document.createElement('article');e.textContent=d[0]+' — '+d[1];target.append(e)});if(!target.children.length)target.textContent='No matching destinations.'}document.querySelector('#filter').addEventListener('input',render);render();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solo Traveler Guide — a computer science portfolio demonstration.">
+  <title>Solo Traveler Guide | Varun Burma Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="destinations.js"></script>
+  <script defer src="travel.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">Varun Burma</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">About</a>
+      <a href="courses.html">Courses</a>
+      <a href="contact.html">Contact</a>
+      <a href="audio.html">Audio</a>
+      <a href="video.html">Video</a>
+      <a href="solo-traveler-guide.html" aria-current="page">Travel guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero"><p class="eyebrow">Client-side travel explorer</p><h1>Find your next destination.</h1><p>Browse 30 example countries and cities, filter by region, and create a local shortlist. This is a planning demo, not a booking service.</p><a class="button" href="#explorer">Start exploring</a></section>
+    <section class="panel" aria-labelledby="spotlight-title"><h2 id="spotlight-title">Destination spotlight</h2><div id="spotlight" aria-live="polite"></div><div class="controls"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></section>
+    <section id="explorer" aria-labelledby="explorer-title"><h2 id="explorer-title">Country explorer</h2><div class="controls"><label>Search country or city <input id="filter" type="search" placeholder="Try Japan or Lisbon"></label><label>Region <select id="region"><option value="">All regions</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Africa</option><option>Oceania</option></select></label><label><input id="favorites-only" type="checkbox" style="width:auto"> Saved only</label></div><p id="summary" role="status"></p><div id="results" class="grid"></div></section>
+    <section class="panel"><h2>Places &amp; hostels</h2><p>Each destination links to a map search for lodging. The guide does not claim to verify individual properties, current prices, or availability. Check official sources before booking.</p></section>
+    <section class="panel"><h2>Travel checklist</h2><ul><li>Check current entry requirements and official travel advisories.</li><li>Confirm transport, lodging and emergency contacts.</li><li>Keep secure copies of essential documents.</li></ul><a href="contact.html">Contact</a></section>
+  </main>
+  <footer>AI-assisted portfolio reconstruction, January 2027. Not the original course submission.</footer>
+</body>
+</html>

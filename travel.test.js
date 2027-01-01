@@ -1,0 +1,17 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { destinations, filterDestinations: filter, nextIndex, readFavorites } = require('./destinations.js');
+test('30 unique countries and supported regions', () => { assert.equal(destinations.length, 30); assert.equal(new Set(destinations.map(d => d.country)).size, 30); assert.equal(new Set(destinations.map(d => d.region)).size, 6); });
+test('empty and whitespace search return all items', () => { assert.equal(filter(destinations).length, 30); assert.equal(filter(destinations, '  ').length, 30); });
+test('country search is case insensitive', () => assert.equal(filter(destinations, ' JAPAN ')[0].city, 'Kyoto'));
+test('city search matches', () => assert.equal(filter(destinations, 'Lisbon')[0].country, 'Portugal'));
+test('diacritics are normalized', () => assert.equal(filter(destinations, 'san jose')[0].country, 'Costa Rica'));
+test('unknown query returns empty array', () => assert.deepEqual(filter(destinations, 'xyz123'), []));
+test('region filter is exact', () => assert.equal(filter(destinations, '', 'Europe').length, 9));
+test('combined filters work', () => assert.deepEqual(filter(destinations, 'Japan', 'Europe'), []));
+test('saved-only filter works', () => assert.deepEqual(filter(destinations, '', '', true, ['Japan']).map(d => d.country), ['Japan']));
+test('saved-only empty state works', () => assert.deepEqual(filter(destinations, '', '', true, []), []));
+test('spotlight wraps both ways', () => { assert.equal(nextIndex(29, 1, 30), 0); assert.equal(nextIndex(0, -1, 30), 29); });
+test('malformed local storage falls back safely', () => { assert.deepEqual(readFavorites('not JSON'), []); assert.deepEqual(readFavorites('{}'), []); });
+test('favorite restoration discards invalid and duplicate entries', () => assert.deepEqual(readFavorites('["Japan","Japan","X",1]'), ['Japan']));

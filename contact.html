@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact — a computer science portfolio demonstration.">
+  <title>Contact | Varun Burma Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="contact.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">Varun Burma</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">About</a>
+      <a href="courses.html">Courses</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="audio.html">Audio</a>
+      <a href="video.html">Video</a>
+      <a href="solo-traveler-guide.html">Travel guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Contact</h1>
+    <p>Connect professionally on <a href="https://www.linkedin.com/in/varun-burma-051061337/">LinkedIn</a>.</p>
+    <section class="panel"><h2>Compose a message</h2><p>This local-only form validates input and creates a preview. It does not transmit or store your information.</p>
+      <form id="contact-form">
+        <label>Name <input name="name" required maxlength="100" autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label>Message <textarea name="message" required minlength="10" maxlength="1000" rows="5"></textarea></label>
+        <button type="submit">Preview message</button>
+      </form>
+      <p id="contact-preview" role="status"></p>
+    </section>
+  </main>
+  <footer>AI-assisted portfolio reconstruction, January 2027. Not the original course submission.</footer>
+</body>
+</html>
