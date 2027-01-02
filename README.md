@@ -75,3 +75,5 @@ The current repository is an AI-assisted reconstruction with newly generated sam
 Multi-term search matches terms in any order. Three new Node tests exercise city/country search, missing terms and accented input; 16 unit tests passed locally.
 
 See [engineering guide](ENGINEERING.md) for design and deployment validation.
+
+Personal reproduction and extension tasks: [contribution record](https://github.com/varunburma01/portfolio-project-roadmap/blob/main/CONTRIBUTIONS.md#multimedia-website).
